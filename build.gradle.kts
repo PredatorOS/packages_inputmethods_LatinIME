@@ -14,12 +14,12 @@ file("java/AndroidManifest.xml").readText()
     .replaceFirst(Regex("""(?s)\s*<uses-sdk[^>]*/>"""), "")
     .let { if (!gradleManifest.exists() || gradleManifest.readText() != it) gradleManifest.writeText(it) }
 
-val keysDir = file(providers.gradleProperty("penguin.keysDir").getOrElse("../priv-keys"))
-val keyName = providers.gradleProperty("penguin.keyName").getOrElse("shared")
+val keysDir = file(providers.gradleProperty("predator.keysDir").getOrElse("../priv-keys"))
+val keyName = providers.gradleProperty("predator.keyName").getOrElse("shared")
 val pk8 = keysDir.resolve("$keyName.pk8")
 val x509 = keysDir.resolve("$keyName.x509.pem")
 val signingStore = layout.buildDirectory.file("signing/$keyName.p12").get().asFile
-val signingStorePassword = "penguin-build-local"
+val signingStorePassword = "predator-build-local"
 
 val hasReleaseKey = pk8.isFile && x509.isFile
 if (hasReleaseKey) {
@@ -37,7 +37,7 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.penguin.inputmethod.latin"
+        applicationId = "com.predator.inputmethod.latin"
         minSdk = 30
         targetSdk = 36
         versionCode = 260930
@@ -47,7 +47,7 @@ android {
 
     signingConfigs {
         if (hasReleaseKey) {
-            create("penguin") {
+            create("predator") {
                 storeFile = signingStore
                 storePassword = signingStorePassword
                 keyAlias = keyName
@@ -61,10 +61,10 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "java/proguard.flags",
                 "proguard-gradle.pro")
-            signingConfig = signingConfigs.findByName("penguin") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("predator") ?: signingConfigs.getByName("debug")
         }
         debug {
-            signingConfig = signingConfigs.findByName("penguin") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("predator") ?: signingConfigs.getByName("debug")
         }
     }
 

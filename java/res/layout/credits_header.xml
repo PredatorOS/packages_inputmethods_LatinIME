@@ -11,7 +11,7 @@
       android:layout_width="72dp"
       android:layout_height="72dp"
       android:importantForAccessibility="no"
-      android:src="@drawable/ic_penguinos_logo"/>
+      android:src="@drawable/ic_predatoros_logo"/>
 
   <TextView
       android:id="@android:id/title"

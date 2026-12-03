@@ -18,4 +18,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PenguinKeyboard"
+rootProject.name = "PredatorKeyboard"

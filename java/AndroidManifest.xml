@@ -215,7 +215,7 @@
 
         <!-- Content providers -->
         <provider android:name="com.android.inputmethod.latin.glass.ClipImageProvider"
-             android:authorities="com.penguin.inputmethod.latin.clipimages"
+             android:authorities="com.predator.inputmethod.latin.clipimages"
              android:exported="false"
              android:grantUriPermissions="true" />
 
